@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use or reference this project, please cite it as below."
+title: "Kutra Website"
+type: software
+authors:
+  - name: "Kutra Corporation"
+version: 0.1.0
+repository-code: "https://github.com/KutraCorporation/website"
+url: "https://github.com/KutraCorporation/website"
+license: Apache-2.0
