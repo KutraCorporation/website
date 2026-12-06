@@ -1,6 +1,6 @@
-import { NextResponse } from 'next/server';
-import { baseUrl, getLocalizedUrl, products } from '@/lib/utils';
-import { i18n } from '@/i18n/i18n';
+import {NextResponse} from 'next/server';
+import {baseUrl, getLocalizedUrl, products} from '@/lib/utils';
+import {i18n} from '@/i18n/i18n';
 
 type PageDef = {
   path: string;
@@ -17,8 +17,8 @@ function escapeXml(unsafe: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export async function GET(request: Request, { params }: { params: { locale: string } }) {
-  const { locale } = await params;
+export async function GET(request: Request, {params}: { params: { locale: string } }) {
+  const {locale} = await params;
   const lastmod = new Date().toISOString();
 
   const projectUrls: PageDef[] = products.map((p) => ({
@@ -27,22 +27,15 @@ export async function GET(request: Request, { params }: { params: { locale: stri
     priority: '0.8',
   }));
 
-  const projectContributorsUrls: PageDef[] = products.map((p) => ({
-    path: `/projects/${p.id}/contributors`,
-    changefreq: 'weekly',
-    priority: '0.6',
-  }));
-
   const urls: PageDef[] = [
-    { path: '/', changefreq: 'daily', priority: '1.0' },
-    { path: '/projects', changefreq: 'weekly', priority: '0.9' },
-    { path: '/projects/open-source-projects', changefreq: 'weekly', priority: '0.8' },
-    { path: '/about', changefreq: 'monthly', priority: '0.8' },
-    { path: '/about/overview', changefreq: 'monthly', priority: '0.7' },
-    { path: '/about/contact', changefreq: 'monthly', priority: '0.7' },
-    { path: '/about/team', changefreq: 'monthly', priority: '0.6' },
+    {path: '/', changefreq: 'daily', priority: '1.0'},
+    {path: '/projects', changefreq: 'weekly', priority: '0.9'},
+    {path: '/projects/open-source-projects', changefreq: 'weekly', priority: '0.8'},
+    {path: '/about', changefreq: 'monthly', priority: '0.8'},
+    {path: '/about/overview', changefreq: 'monthly', priority: '0.7'},
+    {path: '/about/contact', changefreq: 'monthly', priority: '0.7'},
+    {path: '/about/team', changefreq: 'monthly', priority: '0.6'},
     ...projectUrls,
-    ...projectContributorsUrls,
   ];
 
   const urlEntries = urls

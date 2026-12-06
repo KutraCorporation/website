@@ -98,39 +98,27 @@ export function ProductDetailContent({ product }: ProductDetailContentProps) {
               {length > 0 && (
                 <div className="flex flex-wrap gap-2 mt-3">
                   {product.categories?.map((category) => (
-                      <span
-                        key={category}
-                        className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-[#b5b5b5]"
-                      >
+                    <span
+                      key={category}
+                      className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.24em] text-[#b5b5b5]"
+                    >
                         {sharedT(`categories.${category}`)}
                       </span>
-                    ))}
+                  ))}
                 </div>
               )}
               <div className="space-y-4">
                 <div className="flex flex-wrap gap-3">
                   <Button
-                      size="lg"
-                      className="rounded-xl px-8 h-12 font-bold bg-[var(--accent-cyan)] text-[#0a0a0a] hover:bg-[#00b8d4] hover:opacity-95 focus-visible:ring-[var(--accent-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a] shadow-lg shadow-[var(--accent-cyan)]/20 transition-all"
-                      asChild
-                    >
-                    <a
-                      href={`${langBaseUrl}/projects/${product.id}/contributors`}
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2"
-                    >{sharedT('contributors')}</a>
-                  </Button>
-                  <Button
-                      size="lg"
-                      variant="outline"
-                      className="rounded-xl px-8 h-12 font-bold border-white/15 bg-transparent text-[#e8e8e8] hover:bg-white/5 hover:border-(--accent-cyan)/40 hover:text-white focus-visible:ring-[var(--accent-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] transition-all"
-                      asChild
-                    >
+                    size="lg"
+                    variant="outline"
+                    className="rounded-xl px-8 h-12 font-bold border-white/15 bg-transparent text-[#e8e8e8] hover:bg-white/5 hover:border-(--accent-cyan)/40 hover:text-white focus-visible:ring-[var(--accent-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] transition-all"
+                  >
                     <Link
                       href={`${langBaseUrl}/projects/${product.id}/terms`}
                       className="inline-flex items-center gap-2"
                     >
-                      <FileText className="w-4 h-4" aria-hidden />
+                      <FileText className="w-4 h-4" aria-hidden/>
                       {sharedT('viewTerms')}
                     </Link>
                   </Button>
