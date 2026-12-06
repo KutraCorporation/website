@@ -37,12 +37,12 @@ const getContactEmail = () => {
 };
 
 const generateSiteMetadata = ({
-  title,
-  description,
-  url,
-  locale,
-  images = [],
-}: {
+                                title,
+                                description,
+                                url,
+                                locale,
+                                images = [],
+                              }: {
   title: string;
   description: string;
   url: string;
@@ -52,7 +52,7 @@ const generateSiteMetadata = ({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: {canonical: url},
     openGraph: {
       title,
       description,
@@ -105,7 +105,7 @@ function socialAccountUrl(_type: string, url: string, _title: string, iconClass?
   return Icons.socialAccountUrl(_type, url, _title, iconClass);
 }
 
-function sanitizeId(name: string){
+function sanitizeId(name: string) {
   return name
     .toLowerCase()
     .trim()
