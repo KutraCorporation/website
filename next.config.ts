@@ -1,8 +1,8 @@
-import { NextConfig } from 'next';
+import {NextConfig} from 'next';
 import path from 'path';
 import createNextIntlPlugin from 'next-intl/plugin';
 import createBundleAnalyzer from '@next/bundle-analyzer';
-import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
+import {initOpenNextCloudflareForDev} from '@opennextjs/cloudflare';
 
 const isCloudflareBuild = process.env.CF_PAGES === '1' || process.env.NODE_ENV === 'production';
 
@@ -19,6 +19,7 @@ const withBundleAnalyzer = createBundleAnalyzer({
 const withNextIntl = createNextIntlPlugin("./app/i18n/request.tsx");
 
 const nextConfig: NextConfig = {
+  trailingSlash: false,
   experimental: {
     webpackBuildWorker: true,
   },
@@ -29,7 +30,7 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   images: {
     unoptimized: isCloudflareBuild,
-    ...(!isCloudflareBuild && { qualities: [70, 75, 90] }),
+    ...(!isCloudflareBuild && {qualities: [70, 75, 90]}),
     remotePatterns: [
       {
         protocol: 'https',
@@ -80,7 +81,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: 'Content-Security-Policy',
-            value:  [
+            value: [
               "default-src 'self';",
               "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://static.rewardful.com https://www.gstatic.com;",
               "style-src 'self' 'unsafe-inline';",
