@@ -1,14 +1,20 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import {NextRequest, NextResponse} from 'next/server';
 import createIntlMiddleware from 'next-intl/middleware';
-import { routing } from './app/i18n/i18n';
+
+import {routing} from './app/i18n/i18n';
 
 const intlMiddleware = createIntlMiddleware(routing);
 
-const allowedOrigins = ['http://localhost:3000', 'http://127.0.0.1:3000'];
+// Gerçek üretim domainlerini buraya ekle.
+const allowedOrigins = new Set([
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  // 'https://apeironhq.com',
+  // 'https://www.apeironhq.com',
+]);
 
 const corsOptions = {
-  'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
   'Access-Control-Allow-Headers': 'Content-Type, Authorization',
 };
 
@@ -17,7 +23,12 @@ interface RateLimitConfig {
   maxRequests: number;
 }
 
-const rateLimits: Map<string, { count: number; resetTime: number }> = new Map();
+interface RateLimitEntry {
+  count: number;
+  resetTime: number;
+}
+
+const rateLimits = new Map<string, RateLimitEntry>();
 
 const defaultConfig: RateLimitConfig = {
   windowMs: 60 * 1000,
@@ -35,146 +46,262 @@ const AGGRESSIVE_ROUTES = [
   '/api/checkout',
 ];
 
+let lastCleanTime = Date.now();
+
 function getClientIp(request: NextRequest): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  if (forwarded) return forwarded.split(',')[0].trim();
+  // Cloudflare arkasında çalışıyorsan öncelikli IP başlığı.
+  const cloudflareIp = request.headers.get('cf-connecting-ip');
+  if (cloudflareIp) return cloudflareIp;
+
   const realIp = request.headers.get('x-real-ip');
   if (realIp) return realIp;
+
+  // x-forwarded-for, güvenilir proxy tarafından doğrulanmıyorsa
+  // istemci tarafından taklit edilebilir. Bu nedenle fallback olarak
+  // kullanılmıyor.
   return 'unknown';
 }
 
 function isAggressiveRoute(pathname: string): boolean {
-  return AGGRESSIVE_ROUTES.some(route => pathname.startsWith(route));
+  return AGGRESSIVE_ROUTES.some(
+    (route) => pathname === route || pathname.startsWith(`${route}/`)
+  );
 }
 
-let lastCleanTime = Date.now();
 function cleanOldEntriesLazy(): void {
   const now = Date.now();
+
   if (now - lastCleanTime < 60 * 1000) return;
-  
+
   for (const [key, value] of rateLimits.entries()) {
-    if (now > value.resetTime) {
+    if (now >= value.resetTime) {
       rateLimits.delete(key);
     }
   }
+
   lastCleanTime = now;
 }
 
-function applyRateLimiting(request: NextRequest): NextResponse | null {
-  const pathname = request.nextUrl.pathname;
+function getRateLimitConfig(pathname: string): RateLimitConfig {
+  return isAggressiveRoute(pathname)
+    ? aggressiveConfig
+    : defaultConfig;
+}
 
-  if (!pathname.startsWith('/api/')) {
-    return null;
-  }
+function applyRateLimiting(
+  request: NextRequest
+): {
+  response: NextResponse | null;
+  headers: Headers;
+} {
+  const pathname = request.nextUrl.pathname;
+  const config = getRateLimitConfig(pathname);
+  const clientIp = getClientIp(request);
 
   cleanOldEntriesLazy();
 
-  const config = isAggressiveRoute(pathname) ? aggressiveConfig : defaultConfig;
-  const clientIp = getClientIp(request);
-  const key = `${clientIp}:${pathname}`;
+  const key = `${clientIp}:${request.method}:${pathname}`;
   const now = Date.now();
 
   let entry = rateLimits.get(key);
 
-  if (!entry || now > entry.resetTime) {
+  if (!entry || now >= entry.resetTime) {
     entry = {
       count: 0,
       resetTime: now + config.windowMs,
     };
   }
 
-  entry.count++;
+  entry.count += 1;
   rateLimits.set(key, entry);
 
+  const remaining = Math.max(0, config.maxRequests - entry.count);
+  const retryAfter = Math.max(
+    1,
+    Math.ceil((entry.resetTime - now) / 1000)
+  );
+
+  const headers = new Headers({
+    'X-RateLimit-Limit': config.maxRequests.toString(),
+    'X-RateLimit-Remaining': remaining.toString(),
+    'X-RateLimit-Reset': Math.ceil(entry.resetTime / 1000).toString(),
+  });
+
   if (entry.count > config.maxRequests) {
-    const response = NextResponse.json(
-      { error: 'Too many requests', retryAfter: Math.ceil((entry.resetTime - now) / 1000) },
-      { status: 429 }
-    );
-    response.headers.set('Retry-After', Math.ceil((entry.resetTime - now) / 1000).toString());
-    response.headers.set('X-RateLimit-Limit', config.maxRequests.toString());
-    response.headers.set('X-RateLimit-Remaining', '0');
-    return response;
+    headers.set('Retry-After', retryAfter.toString());
+
+    return {
+      response: NextResponse.json(
+        {
+          error: 'Too many requests',
+          retryAfter,
+        },
+        {
+          status: 429,
+          headers,
+        }
+      ),
+      headers,
+    };
   }
 
-  return null; 
+  return {
+    response: null,
+    headers,
+  };
 }
 
-export function middleware(request: NextRequest) {
-  const pathname = request.nextUrl.pathname;
+function applyCors(
+  response: NextResponse,
+  request: NextRequest
+): NextResponse {
+  const origin = request.headers.get('origin');
 
-  if (pathname.startsWith('/.well-known')) {
-    return NextResponse.next();
-  }
+  if (!origin) return response;
 
-  if (pathname.startsWith('/api/')) {
-    const rateLimitResponse = applyRateLimiting(request);
-    if (rateLimitResponse) return rateLimitResponse;
-  }
-
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set('x-current-path', pathname);
-
-  const origin = request.headers.get('origin') ?? '';
-  const isAllowedOrigin = allowedOrigins.includes(origin);
-  const isPreflight = request.method === 'OPTIONS';
-
-  if (isPreflight) {
-    const preflightHeaders = {
-      ...(isAllowedOrigin && { 'Access-Control-Allow-Origin': origin }),
-      ...corsOptions,
-    };
-    return NextResponse.json({}, { headers: preflightHeaders });
-  }
-
-  let response: NextResponse;
-
-  if (pathname.startsWith('/api/')) {
-    response = NextResponse.next();
-    const clientIp = getClientIp(request);
-    const key = `${clientIp}:${pathname}`;
-    const entry = rateLimits.get(key);
-    const config = isAggressiveRoute(pathname) ? aggressiveConfig : defaultConfig;
-    if (entry) {
-      response.headers.set('X-RateLimit-Limit', config.maxRequests.toString());
-      response.headers.set('X-RateLimit-Remaining', (config.maxRequests - entry.count).toString());
-      response.headers.set('X-RateLimit-Reset', entry.resetTime.toString());
-    }
-  } else {
-    response = intlMiddleware(request);
-  }
-
-  if (isAllowedOrigin) {
+  if (allowedOrigins.has(origin)) {
     response.headers.set('Access-Control-Allow-Origin', origin);
+    response.headers.set('Vary', 'Origin');
+
+    for (const [key, value] of Object.entries(corsOptions)) {
+      response.headers.set(key, value);
+    }
   }
-
-  Object.entries(corsOptions).forEach(([key, value]) => {
-    response.headers.set(key, value);
-  });
-
-  const securityHeaders = [
-    { key: 'X-DNS-Prefetch-Control', value: 'on' },
-    { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains; preload' },
-    { key: 'X-Frame-Options', value: 'DENY' },
-    { key: 'X-Content-Type-Options', value: 'nosniff' },
-    { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-    { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()' },
-    { key: 'X-XSS-Protection', value: '1; mode=block' },
-    { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
-    { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
-  ];
-
-  securityHeaders.forEach(({ key, value }) => {
-    response.headers.set(key, value);
-  });
 
   return response;
 }
 
+function applySecurityHeaders(
+  response: NextResponse,
+  request: NextRequest
+): NextResponse {
+  const securityHeaders: Record<string, string> = {
+    'X-DNS-Prefetch-Control': 'on',
+    'X-Frame-Options': 'DENY',
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy':
+      'camera=(), microphone=(), geolocation=()',
+  };
+
+  for (const [key, value] of Object.entries(securityHeaders)) {
+    response.headers.set(key, value);
+  }
+
+  // HSTS yalnızca HTTPS bağlantılarında gönderilir.
+  if (request.nextUrl.protocol === 'https:') {
+    response.headers.set(
+      'Strict-Transport-Security',
+      'max-age=31536000; includeSubDomains'
+    );
+  }
+
+  return response;
+}
+
+function finalizeResponse(
+  response: NextResponse,
+  request: NextRequest,
+  isApiRoute: boolean
+): NextResponse {
+  if (isApiRoute) {
+    applyCors(response, request);
+  }
+
+  return applySecurityHeaders(response, request);
+}
+
+export function middleware(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+  const isApiRoute = pathname.startsWith('/api/');
+
+  // Well-known uç noktalarını next-intl yönlendirmesinden hariç tut.
+  if (pathname.startsWith('/.well-known/')) {
+    const response = NextResponse.next();
+    return applySecurityHeaders(response, request);
+  }
+
+  // İstek header'larını downstream uygulamaya aktar.
+  const requestHeaders = new Headers(request.headers);
+
+  // İstemcinin gönderdiği olası sahte değeri üzerine yazar.
+  requestHeaders.set('x-current-path', pathname);
+
+  // API CORS preflight: rate limit sayacına dahil edilmez.
+  if (isApiRoute && request.method === 'OPTIONS') {
+    const origin = request.headers.get('origin') ?? '';
+
+    if (!allowedOrigins.has(origin)) {
+      const response = NextResponse.json(
+        {error: 'Origin not allowed'},
+        {status: 403}
+      );
+
+      return finalizeResponse(response, request, true);
+    }
+
+    const response = new NextResponse(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': corsOptions[
+          'Access-Control-Allow-Methods'
+          ],
+        'Access-Control-Allow-Headers': corsOptions[
+          'Access-Control-Allow-Headers'
+          ],
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+      },
+    });
+
+    return finalizeResponse(response, request, true);
+  }
+
+  // API rate limiting.
+  if (isApiRoute) {
+    const rateLimit = applyRateLimiting(request);
+
+    if (rateLimit.response) {
+      return finalizeResponse(
+        rateLimit.response,
+        request,
+        true
+      );
+    }
+
+    const response = NextResponse.next({
+      request: {
+        headers: requestHeaders,
+      },
+    });
+
+    for (const [key, value] of rateLimit.headers.entries()) {
+      response.headers.set(key, value);
+    }
+
+    return finalizeResponse(response, request, true);
+  }
+
+  // next-intl middleware'ine güncellenmiş request header'larını aktar.
+  const requestWithHeaders = new NextRequest(request, {
+    headers: requestHeaders,
+  });
+
+  const response = intlMiddleware(requestWithHeaders);
+
+  return finalizeResponse(response, request, false);
+}
+
 export const config = {
-  runtime: 'experimental-edge',
   matcher: [
-    '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|manifest.json|.*\\..*$).*)',
-    '/api/:path*'
-  ]
+    // Normal sayfalar: API ve statik dosyalar hariç.
+    '/((?!api|_next/static|_next/image|favicon.ico|sitemap.xml|robots.txt|manifest.json|.*\\..*).*)',
+
+    // API istekleri.
+    '/api/:path*',
+
+    // Well-known yolları.
+    '/.well-known/:path*',
+  ],
 };
