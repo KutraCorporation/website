@@ -1,21 +1,21 @@
 "use client";
 
-import { useTranslations } from "next-intl";
-import { socialAccountUrl, baseUrl, sanitizeId } from "@/lib/utils";
-import type { TeamDetail } from "@/lib/types/Team";
+import {useTranslations} from "next-intl";
+import {baseUrl, socialAccountUrl} from "@/lib/utils";
+import type {TeamDetail} from "@/lib/types/Team";
 
 interface TeamProps {
   teams: TeamDetail[];
 }
 
-export default function TeamClientComponent({ teams }: TeamProps) {
+export default function TeamClientComponent({teams}: TeamProps) {
   const t = useTranslations("team");
 
   const teamSchemaData = {
     "@context": "https://schema.org",
     "@graph": teams.map(member => ({
       "@type": "Person",
-      "@id": `${baseUrl}#person-${sanitizeId(member.title)}`,
+      "@id": `${baseUrl}#person-${member.handle}`,
       "name": member.title,
       "jobTitle": t('roles.' + member.roleKey),
       "worksFor": {
@@ -32,12 +32,12 @@ export default function TeamClientComponent({ teams }: TeamProps) {
 
   return (
     <>
-        <script
-          id="kutra-graph-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(teamSchemaData).replace(/</g, '\\u003c') }}
-        />
-            
+      <script
+        id="kutra-graph-schema"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(teamSchemaData).replace(/</g, '\\u003c')}}
+      />
+
     </>
   );
 }

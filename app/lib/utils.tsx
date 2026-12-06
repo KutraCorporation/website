@@ -89,12 +89,14 @@ try {
 
 const teams: TeamDetail[] = [
   {
+    handle: 'mehmetalidsy',
     title: 'Mehmet Ali Durusoy',
     roleKey: 'ceo_dev',
     socialAccounts: [
-      { _type: "twitter", url: "mehmetalidsy" },
-      { _type: "linkedin", url: "mehmetalidsy" },
-      { _type: "github", url: "mehmetalidsy" }
+      {_type: "twitter", url: "mehmetalidsy"},
+      {_type: "linkedin", url: "mehmetalidsy"},
+      {_type: "github", url: "mehmetalidsy"},
+      {_type: "youtube", url: "mehmetalidsy"}
     ]
   }
 ];
