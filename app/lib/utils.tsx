@@ -1,9 +1,10 @@
-import { clsx, type ClassValue } from "clsx"
-import { twMerge } from "tailwind-merge"
-import type { Product } from "@/lib/types/Product";
-import type { TeamDetail } from "@/lib/types/Team";
+import {type ClassValue, clsx} from "clsx"
+import {twMerge} from "tailwind-merge"
+import type {Product} from "@/lib/types/Product";
+import type {TeamDetail} from "@/lib/types/Team";
 import * as Icons from "@/lib/icons";
-import { Metadata } from 'next';
+import {Metadata} from 'next';
+import projectsData from "../../projects.json";
 
 function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
@@ -72,31 +73,19 @@ const generateSiteMetadata = ({
   };
 };
 
-const products: Product[] = [
-  {
-    id: "authenticator",
-    name: "Authenticator",
-    categories: ["Security", "Productivity"],
-    description: "Modern UI-Supported Authenticator App with advanced import/export and password protection.",
-    platforms: ["Android", "iOS", "macOS", "Linux", "Windows"],
-    links: [
-      {id: 1, name: "Github", link: "https://github.com/KutraCorporation/authenticator" }
-    ]
-  },
-  /*
-  {
-    id: "chain",
-    name: "Chain Browser",
-    categories: ["Web3"],
-    description: "Web2 + web3 based browser for the Web3 era, with built-in wallet and support for decentralized applications.",
-  },
-  {
-    id: "domains",
-    name: "Domains",
-    categories: ["Web3", "Domains"],
-    description: "Decentralized domain name registration service for the Web2 + Web3 era."
-  },*/
-].sort((a, b) => a.name.localeCompare(b.name));
+export async function getProducts(): Promise<Product[]> {
+  const data = projectsData as Product[];
+  return [...data].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+let products: Product[] = [];
+
+try {
+  products = await getProducts();
+} catch (error) {
+  console.error("getProducts hata:", error);
+  throw error;
+}
 
 const teams: TeamDetail[] = [
   {

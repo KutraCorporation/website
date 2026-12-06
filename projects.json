@@ -1,0 +1,25 @@
+[
+  {
+    "id": "authenticator",
+    "name": "Authenticator",
+    "categories": [
+      "Security",
+      "Productivity"
+    ],
+    "description": "Modern UI-Supported Authenticator App with advanced import/export and password protection.",
+    "platforms": [
+      "Android",
+      "iOS",
+      "macOS",
+      "Linux",
+      "Windows"
+    ],
+    "links": [
+      {
+        "id": 1,
+        "name": "Github",
+        "link": "https://github.com/KutraCorporation/authenticator"
+      }
+    ]
+  }
+]
