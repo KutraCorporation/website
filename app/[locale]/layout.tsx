@@ -52,11 +52,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default: `Kutra ${upperLocale}`,
+      default: `Apeiron ${upperLocale}`,
       template: `%s | Kutra ${upperLocale}`,
     },
-    description: "Kutra, modern teknolojiler ve yapay zeka ile uçtan uca dijital çözümler sunar.",
-    applicationName: "Kutra",
+    description: "Apeiron builds thoughtful software and open technologies for human progress.",
+    applicationName: "Apeiron",
     manifest: "/manifest.webmanifest",
     robots: {
       index: true,
@@ -74,9 +74,9 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
       apple: baseUrl + 'img/logo.webp',
       shortcut: baseUrl + 'img/logo.webp',
     },
-    authors: [{name: "Kutra Corporation", url: `${baseUrl}humans.txt`}],
-    creator: "Kutra Corporation",
-    publisher: "Kutra Corporation",
+    authors: [{name: "Apeiron", url: `${baseUrl}humans.txt`}],
+    creator: "Apeiron",
+    publisher: "Apeiron",
     pinterest: {richPin: true},
     formatDetection: {telephone: false, address: false, email: false},
     alternates: {
@@ -84,20 +84,20 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
     },
     openGraph: {
       type: 'website',
-      siteName: 'Kutra Corporation',
+      siteName: 'Apeiron',
       locale: locale === 'tr' ? 'tr_TR' : 'en_US',
       url: canonicalUrl,
-      images: [{url: `${baseUrl}img/hero-bg.png`, width: 1200, height: 630, alt: 'Kutra Corporation'}],
+      images: [{url: `${baseUrl}img/hero-bg.png`, width: 1200, height: 630, alt: 'Apeiron'}],
     },
     twitter: {
       card: 'summary_large_image',
-      site: '@KutraCorporation',
-      creator: '@KutraCorporation',
+      site: '@ApeironHQ',
+      creator: '@ApeironHQ',
       images: [`${baseUrl}img/hero-bg.png`],
     },
     appleWebApp: {
       capable: true,
-      title: "Kutra Ecosystem",
+      title: "Apeiron",
       statusBarStyle: "black-translucent",
     },
     other: {
