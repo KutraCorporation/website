@@ -25,7 +25,7 @@ export default function Hero() {
           style={{ fontFeatureSettings: '"cv02", "cv03", "cv04"' }}
         >
           {t("headline")}
-          <span className="block mt-1 bg-clip-text text-transparent bg-gradient-to-r from-[var(--accent-cyan)] via-[#a855f7] to-[var(--accent-cyan)]">
+          <span className="block mt-1 bg-clip-text text-transparent bg-gradient-to-r from-[#20DCCB] via-[#268BFF] to-[#20DCCB]">
             {t("tagline")}
           </span>
         </motion.h1>
