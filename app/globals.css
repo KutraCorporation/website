@@ -34,11 +34,11 @@
     --color-accent-content: var(--color-neutral-800);
     --color-accent-foreground: var(--color-white);
     --color-owt: #0f172a;
-    --color-owt1: #119fc3;
-    --color-owt2: #012a4a;
-    --color-owt3: #01497c;
-    --color-owt4: #014f86;
-    --color-owt5: #087b97;
+    --color-owt1: #20DCCB;
+    --color-owt2: #071A2B;
+    --color-owt3: #123E70;
+    --color-owt4: #268BFF;
+    --color-owt5: #168FA5;
     --color-pex: oklch(0.905 0.182 98.111);
 
     --animate-float: float 6s ease-in-out infinite;
@@ -377,7 +377,7 @@
     --sidebar-ring: #119fc3;
     /* ProjBrand accent tokens */
     --accent-cyan: #119fc3;
-    --accent-cyan-muted: rgba(17, 159, 195, 0.15);
+    --accent-cyan-muted: rgba(32, 220, 203, 0.15);
     --accent-purple: #a855f7;
     --accent-purple-muted: rgba(168, 85, 247, 0.15);
 }

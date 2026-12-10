@@ -12,28 +12,20 @@ const combinedSchema = {
     {
       "@type": "Organization",
       "@id": `${baseUrl}/#organization`,
-      "name": "Kutra",
+      "name": "Apeiron",
       "url": baseUrl,
       "logo": {
         "@type": "ImageObject",
         "@id": `${baseUrl}/#logo`,
         "url": `${baseUrl}/img/logo.webp`,
       },
-      "sameAs": [
-        "https://x.com/KutraCorporation",
-        "https://github.com/KutraCorporation",
-        "https://youtube.com/@KutraCorporation",
-        "https://www.linkedin.com/company/KutraCorporation"
-      ],
-      "employee": teams.map(member => ({
-        "@id": `${baseUrl}/#person-${member.handle}`
-      }))
+      "description": "A technology ecosystem focused on building useful software and open technologies for human progress."
     },
     {
       "@type": "WebSite",
       "@id": `${baseUrl}/#website`,
       "url": baseUrl,
-      "name": "Kutra Ecosystem",
+      "name": "Apeiron",
       "publisher": {"@id": `${baseUrl}/#organization`}
     }
   ]
@@ -53,11 +45,11 @@ export async function generateMetadata({params}: Props): Promise<Metadata> {
   );
 
   const baseMetadata = generateSiteMetadata({
-    title: `${t('tagline')} - Kutra ${locale === "en" ? "" : locale.toUpperCase()}`,
+    title: `${t("tagline")} - Apeiron`,
     description: t('metaDescription'),
     url: pageUrl,
     locale,
-    images: [{url: `${baseUrl}img/hero-bg.png`, width: 1200, height: 630, alt: 'Kutra'}]
+    images: [{url: `${baseUrl}img/hero-bg.png`, width: 1200, height: 630, alt: 'Apeiron'}]
   });
 
   return {
@@ -76,7 +68,7 @@ export default function Home() {
   return (
     <>
       <script
-        id="kutra-graph-schema"
+        id="apeiron-graph-schema"
         type="application/ld+json"
         dangerouslySetInnerHTML={{__html: safeJsonLd(combinedSchema)}}
       />

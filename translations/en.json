@@ -1,19 +1,19 @@
 {
   "hero": {
-    "headline": "Kutra",
-    "tagline": "Beyond Boundaries",
-    "subhead": "Many languages, one vision: young minds at Kutra code the future together.",
-    "metaDescription": "Kutra is a global technology ecosystem where bright young minds from all around the world build the future together across security, AI and Web3.",
-    "ctaPrimary": "Explore Ecosystem",
-    "ctaSecondary": "Start with Kutra ID"
+    "headline": "Technology for human progress",
+    "tagline": "Beyond limits. Beyond possibilities.",
+    "subhead": "We build thoughtful software and open technologies that expand human potential.",
+    "metaDescription": "Apeiron is a technology ecosystem building software and open technologies for human progress.",
+    "ctaPrimary": "Explore the ecosystem",
+    "ctaSecondary": "Discover our mission"
   },
   "ecosystem": {
-    "title": "Projects",
-    "description": "Explore our ecosystem applications designed for security, efficiency, and Web3.",
-    "viewAll": "View All Projects"
+    "title": "Our ecosystem",
+    "description": "A growing portfolio of software and technology initiatives. Explore what is being built.",
+    "viewAll": "Explore all projects"
   },
   "footer": {
-    "tagline": "Beyond Boundaries",
+    "tagline": "Technology for human progress",
     "company": "Company",
     "overview": "Overview",
     "team": "Team",
@@ -25,40 +25,43 @@
     "termsOfService": "Terms of Service",
     "systemStatus": "System Status",
     "support": "Support",
-    "copyright": "Kutra Corporation. All rights reserved.",
+    "copyright": "Apeiron. All rights reserved.",
     "privacy": "Privacy",
     "terms": "Terms",
     "socialAria": "Social media",
-    "projbrandOn": "Kutra - {platform}"
+    "projbrandOn": "Apeiron on {platform}"
   },
   "header": {
-    "products": "Projects",
+    "products": "Products",
     "changeLanguage": "Change language",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "about": "About",
+    "openSource": "Open source",
+    "primaryNav": "Primary navigation"
   },
   "about": {
-    "headline": "Deep Solutions,",
-    "highlight": "Limitless Technology",
-    "subhead": "At Kutra, we are building the next generation of digital infrastructure. From secure identity management to comprehensive cloud services, our platform empowers you to thrive in the digital age.",
+    "headline": "Progress without limits,",
+    "highlight": "built through technology",
+    "subhead": "Apeiron is a technology initiative focused on creating useful software, open technologies and infrastructure that help people move forward.",
     "ctaExplore": "Explore Projects",
     "cards": {
       "overview": {
-        "title": "Overview",
-        "desc": "A deep dive into our vision, architectural guidelines, and ecosystem roadmap."
+        "title": "Our vision",
+        "desc": "Learn about our purpose, principles and direction."
       },
       "team": {
-        "title": "Team",
-        "desc": "Discover our talented team and their areas of expertise."
+        "title": "People",
+        "desc": "Meet the people and contributors behind the work."
       },
       "contact": {
         "title": "Contact",
-        "desc": "Get in touch, discuss partnership opportunities, or get your questions answered."
+        "desc": "Reach out with questions, feedback or collaboration ideas."
       },
       "policies": {
-        "title": "Policies and Certifications",
-        "desc": "Read about our security commitments, data privacy policies, and compliance certifications."
+        "title": "Policies",
+        "desc": "Review the policies that govern this website and our projects."
       }
     }
   },
@@ -204,70 +207,70 @@
     "viewOnGithub": "View on GitHub →"
   },
   "overviewPage": {
-    "title": "Ecosystem Overview",
-    "subtitle": "Explore the vision, architectural principles, and roadmap behind Kutra.",
+    "title": "The Apeiron vision",
+    "subtitle": "A technology ecosystem grounded in curiosity, responsibility and human progress.",
     "mission": {
-      "title": "Our Mission",
-      "text": "At Kutra, we are building a secure, high-performance, and decentralized digital ecosystem. From identity verification to personal AI assistants, we design next-generation infrastructures that allow individuals and businesses to move safely in the digital world with full control over their data."
+      "title": "Our purpose",
+      "text": "We aim to create technology that helps people and communities solve meaningful problems. Starting in Türkiye and working with people around the world, we believe progress should be practical, inclusive and built to last."
     },
     "pillars": {
-      "title": "Core Pillars",
+      "title": "How we build",
       "security": {
-        "title": "Security First",
-        "desc": "Cryptographic protection for all user credentials, zero-knowledge principles, and secure storage."
+        "title": "Trust by design",
+        "desc": "Respect privacy, protect data and make security a core engineering requirement."
       },
       "ux": {
-        "title": "Premium UI & Experience",
-        "desc": "Custom designs featuring micro-interactions, responsive layouts, and intuitive user experiences."
+        "title": "Useful experiences",
+        "desc": "Build accessible, understandable products that solve real problems."
       },
       "decentralization": {
-        "title": "Decentralized Infrastructure",
-        "desc": "Web3, blockchain verification, and sovereign identity solutions to eliminate single points of failure."
+        "title": "Open collaboration",
+        "desc": "Use open standards and transparent collaboration where they create lasting value."
       }
     },
     "tech": {
-      "title": "Architecture and Technology",
-      "desc": "Our software infrastructure is built with modern, fast, and secure tools to guarantee reliability and performance.",
+      "title": "Engineering approach",
+      "desc": "We choose modern, maintainable technologies based on product needs, reliability and long-term sustainability.",
       "stack": {
-        "frontend": "Modern technologies including Next.js, React, and Framer Motion for high-quality interactive interfaces.",
-        "backend": "High-performance Edge environments, Cloudflare Workers, and Serverless computing.",
-        "web3": "Smart contracts on verifiable credentials, decentralized networks, and modern protocols."
+        "frontend": "Modern web interfaces and accessible user experiences.",
+        "backend": "Cloud and edge infrastructure selected for performance and operational simplicity.",
+        "web3": "Open protocols and verifiable systems when they provide clear user value."
       }
     },
     "roadmap": {
-      "title": "Ecosystem Roadmap",
+      "title": "Our direction",
       "p1": {
-        "title": "Phase 1: Secure Identity and Authentication",
-        "desc": "Introduction of ProjBrand ID, Authenticator, and unified security layers to establish a trust protocol."
+        "title": "Build useful products",
+        "desc": "Focus on a small number of real products, validate user needs and deliver reliable foundations."
       },
       "p2": {
-        "title": "Phase 2: Decentralized Web and Verification",
-        "desc": "Enabling Web3 exploration via Chain Browser and verifiable certificate ownership with CertWallet."
+        "title": "Grow through collaboration",
+        "desc": "Support open-source work, invite contributors and build a community around practical outcomes."
       },
       "p3": {
-        "title": "Phase 3: AI Assistants and Domain Systems",
-        "desc": "Integration of the Simay AI assistant and deployment of Kutra decentralized domains for global address resolution."
+        "title": "Expand responsibly",
+        "desc": "Scale products and infrastructure when users, quality and sustainable operations justify it."
       }
     }
   },
   "community": {
-    "title": "Community",
-    "subtitle": "Kutra is an ecosystem built together by bright young minds from all around the world.",
+    "title": "Build what comes next",
+    "subtitle": "Progress happens when curious people share knowledge, build openly and solve meaningful problems together.",
     "cards": {
       "global": {
-        "title": "Global Community",
-        "desc": "Contributors from different languages and cultures come together under one roof."
+        "title": "Open collaboration",
+        "desc": "Ideas and contributions can come from anywhere."
       },
       "build": {
-        "title": "Build Together",
-        "desc": "With our open collaboration culture, anyone can turn their ideas into real products."
+        "title": "Build together",
+        "desc": "Turn practical ideas into useful software through focused collaboration."
       },
       "opensource": {
-        "title": "Open Source",
-        "desc": "Our projects are open on GitHub; we are waiting for your contributions."
+        "title": "Open source",
+        "desc": "Explore our public work and contribute where you can make a difference."
       }
     },
-    "cta": "Join Us"
+    "cta": "Meet the team"
   },
   "privacyPage": {
     "title": "Privacy Policy",
@@ -420,11 +423,15 @@
       "sections": [
         {
           "heading": "License",
-          "paragraphs": ["The product is provided under a non-transferable license for personal and commercial use."]
+          "paragraphs": [
+            "The product is provided under a non-transferable license for personal and commercial use."
+          ]
         },
         {
           "heading": "Data Processing",
-          "paragraphs": ["Your data is processed only to the extent necessary for the operation of the service; see our general Privacy Policy for details."]
+          "paragraphs": [
+            "Your data is processed only to the extent necessary for the operation of the service; see our general Privacy Policy for details."
+          ]
         }
       ]
     },

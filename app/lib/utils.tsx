@@ -11,7 +11,7 @@ function cn(...inputs: ClassValue[]) {
 }
 
 export const getBaseUrl = () => {
-  const rawUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
+  const rawUrl = process.env.NEXT_PUBLIC_BASE_URL || "https://apeironandco.com";
   return rawUrl.endsWith('/') ? rawUrl : `${rawUrl}/`;
 };
 
@@ -57,15 +57,15 @@ const generateSiteMetadata = ({
       title,
       description,
       url,
-      siteName: "Kutra Corporation",
+      siteName: "Apeiron",
       locale: locale === 'tr' ? 'tr_TR' : 'en_US',
       type: 'website',
       images,
     },
     twitter: {
       card: 'summary_large_image',
-      site: "@KutraCorporation",
-      creator: "@KutraCorporation",
+      site: "@ApeironHQ",
+      creator: "@ApeironHQ",
       title,
       description,
       images: images.map(img => img.url),

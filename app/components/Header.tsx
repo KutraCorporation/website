@@ -1,6 +1,5 @@
 "use client";
 
-import Img from "./Img";
 import Link from "next/link";
 import { Menu, X, Globe } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -107,35 +106,21 @@ export default memo(function Header() {
             <Link
               href="/"
               className="flex gap-2.5 items-center group shrink-0 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              aria-label="Kutra Home page"
+              aria-label="Apeiron home page"
               translate="no"
             >
-            <div className="relative w-9 h-9 md:w-10 md:h-10 overflow-hidden rounded-xl border border-white/10 shadow-lg group-hover:scale-110 transition-transform duration-300">
-              <Img
-                src="/img/logo.webp"
-                altText="Kutra Corporation Logo"
-                imgClass="w-full h-full object-cover"
-                priority={true}
-                width={48}
-                height={48}
-              />
-            </div>
-            <span className="font-black text-xl md:text-2xl tracking-tighter text-white">
-              Kutra
-            </span>
+            <span className="relative flex h-9 w-9 md:h-10 md:w-10 items-center justify-center rounded-xl border border-[#20DCCB]/40 bg-[#20DCCB]/10 text-[#20DCCB] font-black text-lg shadow-[0_0_24px_rgba(32,220,203,0.12)]" aria-hidden="true">A</span>
+            <span className="font-black text-xl md:text-2xl tracking-[0.16em] text-white">APEIRON</span>
           </Link>
 
           {/* Desktop nav */}
           <nav
-            aria-label="Primary"
+            aria-label={t("primaryNav")}
             className="flex items-center gap-2 mr-14 md:mr-0"
           >
-            <Link
-              href="/projects"
-              className="hidden md:inline-flex text-sm font-medium text-slate-300 hover:text-white px-4 py-2 rounded-lg hover:bg-white/[0.06] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-            >
-              {t("products")}
-            </Link>
+            <Link href="/about" className="hidden md:inline-flex text-sm font-medium text-slate-300 hover:text-white px-4 py-2 rounded-lg hover:bg-white/[0.06] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("about")}</Link>
+            <Link href="/projects" className="hidden md:inline-flex text-sm font-medium text-slate-300 hover:text-white px-4 py-2 rounded-lg hover:bg-white/[0.06] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("products")}</Link>
+            <Link href="/projects/open-source-projects" className="hidden lg:inline-flex text-sm font-medium text-slate-300 hover:text-white px-4 py-2 rounded-lg hover:bg-white/[0.06] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("openSource")}</Link>
 
             <DropdownMenu.Root>
               <DropdownMenu.Trigger
@@ -225,13 +210,9 @@ export default memo(function Header() {
       >
         <div className="flex flex-col h-full pt-20 px-6 pb-8">
           <nav className="flex flex-col gap-1" aria-label={t("mobileNav")}>
-            <Link
-              onClick={() => setOpen(false)}
-              href="/projects"
-              className="text-2xl font-bold text-white py-4 px-3 rounded-xl hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-            >
-              {t("products")}
-            </Link>
+            <Link onClick={() => setOpen(false)} href="/about" className="text-2xl font-bold text-white py-4 px-3 rounded-xl hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("about")}</Link>
+            <Link onClick={() => setOpen(false)} href="/projects" className="text-2xl font-bold text-white py-4 px-3 rounded-xl hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("products")}</Link>
+            <Link onClick={() => setOpen(false)} href="/projects/open-source-projects" className="text-2xl font-bold text-white py-4 px-3 rounded-xl hover:bg-white/[0.06] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40">{t("openSource")}</Link>
           </nav>
 
           {/* Language selector */}

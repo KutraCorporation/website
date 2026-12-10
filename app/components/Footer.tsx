@@ -22,10 +22,10 @@ export default function Footer() {
             <Link
               href={langBaseUrl}
               translate="no"
-              aria-label={"Kutra - Back to homepage"}
+              aria-label={"Apeiron - Back to homepage"}
               className="inline-flex gap-2.5 items-center mb-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
             >
-              <span className="font-black text-2xl tracking-tighter text-[#e8e8e8]">Kutra</span>
+              <span className="font-black text-2xl tracking-tighter text-[#e8e8e8]">APEIRON</span>
             </Link>
             <p className="text-[#b8b8b8] text-sm leading-relaxed max-w-sm">
               {t("tagline")}

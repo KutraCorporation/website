@@ -39,7 +39,7 @@ export default function OverviewContent() {
                         className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-semibold text-[#b5b5b5] mb-2"
                     >
                         <Milestone className="w-3.5 h-3.5 text-[var(--accent-cyan)]" aria-hidden />
-                        <span>KUTRA ECOSYSTEM</span>
+                        <span>APEIRON ECOSYSTEM</span>
                     </motion.div>
                     <motion.h1
                         initial={{ opacity: 0, y: -10 }}
