@@ -3,14 +3,14 @@ import { baseUrl } from '@/lib/utils';
 
 export async function GET() {
   const manifest = {
-    name: 'Kutra Corporation',
-    short_name: 'Kutra',
+    name: 'Apeiron',
+    short_name: 'Apeiron',
     description:
-      'Kutra, modern teknolojiler ve yapay zeka ile uçtan uca dijital çözümler sunan teknoloji ekosistemi.',
+      'Apeiron builds thoughtful software and open technologies for human progress.',
     start_url: '/',
     display: 'standalone',
     background_color: '#0a0a0a',
-    theme_color: '#0EB1D4',
+    theme_color: '#20DCCB',
     lang: 'tr',
     dir: 'ltr',
     categories: ['technology', 'productivity', 'business'],
