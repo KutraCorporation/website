@@ -1,19 +1,19 @@
 {
   "hero": {
-    "headline": "Kutra",
-    "tagline": "Sınırların Ötesinde",
-    "subhead": "Farklı diller, tek vizyon: Kutra'da genç zihinler geleceği birlikte kodluyor.",
-    "metaDescription": "Kutra; dünyanın dört bir yanından gelen genç zihinlerin güvenlik, yapay zeka ve Web3 alanında geleceği birlikte inşa ettiği global teknoloji ekosistemidir.",
-    "ctaPrimary": "Ekosistemi Keşfet",
-    "ctaSecondary": "Kutra ID ile Başla"
+    "headline": "İnsanlığın ilerlemesi için",
+    "tagline": "sınırların ötesinde teknoloji.",
+    "subhead": "İnsan potansiyelini genişleten faydalı yazılımlar ve açık teknolojiler geliştiriyoruz.",
+    "metaDescription": "Apeiron, insanlığın ilerlemesi için yazılım ve açık teknolojiler geliştiren bir teknoloji ekosistemidir.",
+    "ctaPrimary": "Ekosistemi keşfet",
+    "ctaSecondary": "Misyonumuzu keşfet"
   },
   "ecosystem": {
-    "title": "Projeler",
-    "description": "Güvenlik, verimlilik ve Web3 için tasarlanmış ekosistem uygulamalarımızı keşfedin.",
-    "viewAll": "Tüm Projeleri Gör"
+    "title": "Ekosistemimiz",
+    "description": "Gelişmekte olan yazılım ve teknoloji girişimlerimizi keşfedin.",
+    "viewAll": "Tüm projeleri keşfet"
   },
   "footer": {
-    "tagline": "Sınırların Ötesinde",
+    "tagline": "İnsanlığın ilerlemesi için teknoloji",
     "company": "Şirket",
     "overview": "Genel Bakış",
     "team": "Takım",
@@ -25,40 +25,43 @@
     "termsOfService": "Kullanım Koşulları",
     "systemStatus": "Sistem Durumu",
     "support": "Destek",
-    "copyright": "Kutra Corporation. Tüm hakları saklıdır.",
+    "copyright": "Apeiron. Tüm hakları saklıdır.",
     "privacy": "Gizlilik",
     "terms": "Koşullar",
     "socialAria": "Sosyal medya",
-    "projbrandOn": "Kutra - {platform}"
+    "projbrandOn": "{platform} üzerinde Apeiron"
   },
   "header": {
-    "products": "Projeler",
+    "products": "Ürünler",
     "changeLanguage": "Dili değiştir",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "mobileNav": "Mobil gezinme"
+    "mobileNav": "Mobil gezinme",
+    "about": "Hakkımızda",
+    "openSource": "Açık kaynak",
+    "primaryNav": "Ana gezinme"
   },
   "about": {
-    "headline": "Derin Çözümler,",
-    "highlight": "Sınırsız Teknoloji",
-    "subhead": "Kutra olarak dijital altyapının bir sonraki neslini inşa ediyoruz. Güvenli kimlik yönetiminden eksiksiz bulut hizmetlerine kadar platformumuz, dijital çağda başarılı olmanızı destekler.",
+    "headline": "Sınırları aşan ilerleme,",
+    "highlight": "teknolojiyle mümkün.",
+    "subhead": "Apeiron; insanların ilerlemesine katkı sağlayan faydalı yazılımlar, açık teknolojiler ve altyapılar geliştirmeye odaklanan bir teknoloji girişimidir.",
     "ctaExplore": "Projeleri Keşfet",
     "cards": {
       "overview": {
-        "title": "Genel Bakış",
-        "desc": "Vizyonumuza, mimari kılavuzlarımıza ve ekosistem yol haritamıza derinlemesine bir bakış."
+        "title": "Vizyonumuz",
+        "desc": "Amacımızı, ilkelerimizi ve yönümüzü keşfedin."
       },
       "team": {
-        "title": "Takım",
-        "desc": "Yetenekli ekibimizi ve uzmanlık alanlarını keşfedin."
+        "title": "İnsanlar",
+        "desc": "Çalışmaların arkasındaki kişileri ve katkı sağlayanları tanıyın."
       },
       "contact": {
         "title": "İletişim",
-        "desc": "Bize ulaşın, işbirliği fırsatları hakkında konuşalım veya sorularınızı yanıtlayalım."
+        "desc": "Sorularınız, geri bildirimleriniz ve iş birliği fikirleriniz için bize ulaşın."
       },
       "policies": {
-        "title": "Politikalar ve Sertifikalar",
-        "desc": "Güvenlik taahhütlerimizi, veri gizliliği politikalarımızı ve uyumluluk sertifikalarımızı okuyun."
+        "title": "Politikalar",
+        "desc": "Bu web sitesini ve projelerimizi yöneten politikaları inceleyin."
       }
     }
   },
@@ -131,14 +134,14 @@
   "team": {
     "heading": "Takım",
     "roles": {
-     "ceo_dev": "Geliştirici",
-     "dev_designer": "Geliştirici / Harita & Arayüz Tasarımcısı",
-     "modeler": "3D Modelci",
-     "animator": "Animasyon & Ses Efektleri",
-     "tester": "QA Test Sorumlusu",
-     "open_position": "3D Modelci (Açık Pozisyon)",
-     "join_us": "Aramıza Katıl"
-   }
+      "ceo_dev": "Geliştirici",
+      "dev_designer": "Geliştirici / Harita & Arayüz Tasarımcısı",
+      "modeler": "3D Modelci",
+      "animator": "Animasyon & Ses Efektleri",
+      "tester": "QA Test Sorumlusu",
+      "open_position": "3D Modelci (Açık Pozisyon)",
+      "join_us": "Aramıza Katıl"
+    }
   },
   "contactPage": {
     "title": "İletişime Geçin",
@@ -204,70 +207,70 @@
     "viewOnGithub": "GitHub'da İncele →"
   },
   "overviewPage": {
-    "title": "Ekosistem Genel Bakış",
-    "subtitle": "Kutra'nın arkasındaki vizyonu, mimari ilkeleri ve yol haritasını keşfedin.",
+    "title": "Apeiron vizyonu",
+    "subtitle": "Merak, sorumluluk ve insanlığın ilerlemesi üzerine kurulu bir teknoloji ekosistemi.",
     "mission": {
-      "title": "Misyonumuz",
-      "text": "Kutra olarak, güvenli, yüksek performanslı ve merkeziyetsiz bir dijital ekosistem inşa ediyoruz. Kimlik doğrulamadan kişisel yapay zeka asistanlarına kadar, bireylerin ve işletmelerin verileri üzerinde tam kontrol sahibi olarak dijital dünyada güvenle hareket etmelerini sağlayan yeni nesil altyapılar tasarlıyoruz."
+      "title": "Amacımız",
+      "text": "İnsanların ve toplulukların anlamlı sorunları çözmesine yardımcı olan teknolojiler üretmeyi amaçlıyoruz. Türkiye'den başlayıp dünyanın dört bir yanındaki insanlarla birlikte çalışarak ilerlemenin uygulanabilir, kapsayıcı ve kalıcı olması gerektiğine inanıyoruz."
     },
     "pillars": {
-      "title": "Temel Direkler",
+      "title": "Üretim ilkelerimiz",
       "security": {
-        "title": "Önce Güvenlik",
-        "desc": "Tüm kullanıcı kimlik bilgileri için kriptografik koruma, sıfır bilgi (zero-knowledge) ilkeleri ve güvenli depolama."
+        "title": "Tasarımdan itibaren güven",
+        "desc": "Gizliliğe saygı duyuyor, verileri koruyor ve güvenliği temel mühendislik gereksinimi olarak ele alıyoruz."
       },
       "ux": {
-        "title": "Premium Arayüz & Deneyim",
-        "desc": "Mikro etkileşimler, duyarlı tasarımlar ve sezgisel kullanıcı deneyimleri içeren özel tasarımlar."
+        "title": "Faydalı deneyimler",
+        "desc": "Gerçek sorunları çözen, erişilebilir ve anlaşılır ürünler geliştiriyoruz."
       },
       "decentralization": {
-        "title": "Merkeziyetsiz Altyapı",
-        "desc": "Merkezi hata noktalarını ortadan kaldırmak için Web3, blokzincir doğrulaması ve egemen kimlik çözümleri."
+        "title": "Açık iş birliği",
+        "desc": "Kalıcı değer sağladıkları yerde açık standartları ve şeffaf iş birliğini benimsiyoruz."
       }
     },
     "tech": {
-      "title": "Mimari ve Teknoloji",
-      "desc": "Yazılım altyapımız, güvenilirlik ve performansı garanti etmek için modern, hızlı ve güvenli araçlarla oluşturulmuştur.",
+      "title": "Mühendislik yaklaşımımız",
+      "desc": "Modern ve sürdürülebilir teknolojileri ürün ihtiyaçlarına, güvenilirliğe ve uzun vadeli işletilebilirliğe göre seçiyoruz.",
       "stack": {
-        "frontend": "Yüksek kaliteli etkileşimli arayüzler için Next.js, React ve Framer Motion dahil modern teknolojiler.",
-        "backend": "Yüksek performanslı Edge çalışma ortamları, Cloudflare Workers ve Sunucusuz (Serverless) bilişim.",
-        "web3": "Doğrulanabilir kimlik bilgileri, merkeziyetsiz ağlar ve modern protokoller üzerinde akıllı sözleşmeler."
+        "frontend": "Modern web arayüzleri ve erişilebilir kullanıcı deneyimleri.",
+        "backend": "Performans ve operasyonel sadelik için seçilen bulut ve edge altyapıları.",
+        "web3": "Kullanıcıya açık fayda sağladığında açık protokoller ve doğrulanabilir sistemler."
       }
     },
     "roadmap": {
-      "title": "Ekosistem Yol Haritası",
+      "title": "İlerleme yönümüz",
       "p1": {
-        "title": "Aşama 1: Güvenli Kimlik ve Kimlik Doğrulama",
-        "desc": "Bir güven protokolü oluşturmak için ProjBrand ID, Authenticator ve birleşik güvenlik katmanlarının sunulması."
+        "title": "Faydalı ürünler geliştir",
+        "desc": "Gerçek ürünlere odaklan, kullanıcı ihtiyaçlarını doğrula ve güvenilir temeller oluştur."
       },
       "p2": {
-        "title": "Aşama 2: Merkeziyetsiz Web ve Doğrulama",
-        "desc": "Chain Browser aracılığıyla Web3 keşfini ve CertWallet ile doğrulanabilir sertifika sahipliğini etkinleştirme."
+        "title": "İş birliğiyle büyü",
+        "desc": "Açık kaynak çalışmalarını destekle, katkı sağlayanları davet et ve somut sonuçlar etrafında topluluk oluştur."
       },
       "p3": {
-        "title": "Aşama 3: Yapay Zeka Yardımcıları ve Alan Adı Sistemleri",
-        "desc": "Simay yapay zeka asistanının entegrasyonu ve küresel adres çözümlemesi için Kutra merkeziyetsiz alan adlarının dağıtılması."
+        "title": "Sorumlu biçimde genişle",
+        "desc": "Ürünleri ve altyapıyı kullanıcılar, kalite ve sürdürülebilir operasyonlar gerektirdiğinde ölçeklendir."
       }
     }
   },
   "community": {
-    "title": "Topluluk",
-    "subtitle": "Kutra, dünyanın dört bir yanından gelen parlak genç zihinlerin birlikte inşa ettiği bir ekosistemdir.",
+    "title": "Geleceği birlikte inşa edelim",
+    "subtitle": "İlerleme; meraklı insanların bilgiyi paylaşması, açıkça üretmesi ve anlamlı sorunlara birlikte çözüm aramasıyla mümkün olur.",
     "cards": {
       "global": {
-        "title": "Global Topluluk",
-        "desc": "Farklı dillerden ve kültürlerden gelen katkıda bulunanlar tek çatı altında buluşuyor."
+        "title": "Açık iş birliği",
+        "desc": "Fikirler ve katkılar dünyanın her yerinden gelebilir."
       },
       "build": {
-        "title": "Birlikte İnşa",
-        "desc": "Açık iş birliği kültürümüzle herkes fikirlerini gerçek ürünlere dönüştürebilir."
+        "title": "Birlikte üretim",
+        "desc": "Odaklı iş birliğiyle uygulanabilir fikirleri faydalı yazılımlara dönüştürün."
       },
       "opensource": {
-        "title": "Açık Kaynak",
-        "desc": "Projelerimiz GitHub'da açık; katkıların için seni bekliyoruz."
+        "title": "Açık kaynak",
+        "desc": "Açık çalışmalarımızı inceleyin ve katkı sağlayabileceğiniz alanlarda bize katılın."
       }
     },
-    "cta": "Aramıza Katıl"
+    "cta": "Ekibi tanı"
   },
   "privacyPage": {
     "title": "Gizlilik Politikası",
@@ -420,11 +423,15 @@
       "sections": [
         {
           "heading": "Lisans",
-          "paragraphs": ["Ürün, kişisel ve ticari kullanım için devredilemez bir kullanım lisansıyla sunulur."]
+          "paragraphs": [
+            "Ürün, kişisel ve ticari kullanım için devredilemez bir kullanım lisansıyla sunulur."
+          ]
         },
         {
           "heading": "Veri İşleme",
-          "paragraphs": ["Verileriniz yalnızca hizmetin işleyişi için gereken kapsamda işlenir; ayrıntılar için genel Gizlilik Politikamıza bakınız."]
+          "paragraphs": [
+            "Verileriniz yalnızca hizmetin işleyişi için gereken kapsamda işlenir; ayrıntılar için genel Gizlilik Politikamıza bakınız."
+          ]
         }
       ]
     },
